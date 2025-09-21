@@ -9,15 +9,18 @@ from PyQt5.QtWidgets import (
     QMenu
 )
 from PyQt5.QtCore import Qt, QPoint
-from PyQt5.QtGui import QDragEnterEvent, QDropEvent
+from PyQt5.QtGui import QDragEnterEvent, QDropEvent, QPixmap
 
 DB_NAME = "files_advanced.db"
 
 class AdvancedFileManager(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("ระบบค้นหาและจัดการไฟล์เอกสาร by พี่อนัส")
+        self.setWindowTitle("ระบบค้นหาและจัดการไฟล์เอกสาร บริษัท วีณาสปอร์ต")
         self.setGeometry(100, 100, 1200, 600)
+        # Set window icon (logo)
+        from PyQt5.QtGui import QIcon
+        self.setWindowIcon(QIcon("logo.png"))
 
         # State
         self.dark_mode = True
@@ -402,15 +405,17 @@ class AdvancedFileManager(QMainWindow):
                 QLineEdit { background-color: #ffffff; color: #111; padding: 6px; border-radius:4px; }
                 QMenu { background-color: #ffffff; color: #111; }
             """)
-
-    # ---------------- Developer Info ----------------
+# ---------------- Developer Info ----------------
     def show_developer_info(self):
         msg = QMessageBox(self)
         msg.setWindowTitle("ข้อมูลนักพัฒนา")
-        msg.setText("สร้างโดย พี่อนัส")
+        msg.setText("สร้างโดย: อดีตพนักงาน\n\nนาย พัชระ อัลอุมารี\nEmail: Patcharaalumaree@gmail.com\n\nผลงานนี้เป็นผลงานชิ้นสุดท้ายก่อนลาออกจากบริษัท\n''ขอขอบคุณที่ให้โอกาสและสนับสนุนตลอดมา''")
+        pixmap = QPixmap("developer.png").scaled(128, 128, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        msg.setIconPixmap(pixmap)
+        # Apply dark theme to the developer info dialog
         msg.setStyleSheet("""
-            QMessageBox { font-size: 20px; min-width: 400px; min-height: 200px; }
-            QLabel { font-size: 20px; }
+            QMessageBox { background-color: #1f2326; color: #e6eef3; font-size: 16px; min-width: 600px; min-height: 400px; }
+            QLabel { color: #e6eef3; font-size: 16px; }
         """)
         msg.exec_()
 
